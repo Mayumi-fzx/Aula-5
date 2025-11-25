@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício de Aumento Salarial</title>
+</head>
+<body>
+
+    <p>Clique no botão para iniciar o cálculo:</p>
+    <button onclick="calcularAumento()">Calcular Salário</button>
+    
+    <hr>
+    
+    <div id="resultado">
+        </div>
+
+    <script>
+        function calcularAumento() {
+       
+            const salarioAtualStr = prompt("Informe o salário atual do funcionário:");
+
+            if (salarioAtualStr === null || salarioAtualStr.trim() === "") {
+                document.getElementById('resultado').innerHTML = "Cálculo cancelado. Por favor, insira um valor.";
+                return; 
+            }
+
+            const salarioAtual = parseFloat(salarioAtualStr.replace(',', '.').trim());
+
+            if (isNaN(salarioAtual) || salarioAtual <= 0) {
+                document.getElementById('resultado').innerHTML = "Valor inválido. Por favor, insira um salário numérico positivo.";
+                return;
+            }
+
+            const percentualAumento = 0.25;
+            const novoSalario = salarioAtual * (1 + percentualAumento);
+
+            const salarioAtualFormatado = salarioAtual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            const novoSalarioFormatado = novoSalario.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            const mensagem = `
+                <p><strong>Salário Atual:</strong> ${salarioAtualFormatado}</p>
+                <p><strong>Salário com Aumento de 25%:</strong> ${novoSalarioFormatado}</p>
+            `;
+
+            document.getElementById('resultado').innerHTML = mensagem;
+        }
+    </script>
+
+</body>
+</html>

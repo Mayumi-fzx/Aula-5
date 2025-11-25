@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de Raízes da Equação de 2º Grau</title>
+</head>
+<body>
+
+    <p>Clique no botão para informar os coeficientes a, b e c e calcular as raízes da equação ax² + bx + c = 0.</p>
+    <button onclick="calcularRaizes()">Calcular Raízes</button>
+    
+    <hr>
+    
+    <div id="resultado">
+        </div>
+
+    <script>
+        function calcularRaizes() {
+
+            const a_str = prompt("Informe o valor do coeficiente 'a':");
+            const b_str = prompt("Informe o valor do coeficiente 'b':");
+            const c_str = prompt("Informe o valor do coeficiente 'c':");
+
+            function parseInput(inputStr) {
+                if (inputStr === null || inputStr.trim() === "") return NaN;
+                return parseFloat(inputStr.replace(',', '.').trim());
+            }
+
+            const a = parseInput(a_str);
+            const b = parseInput(b_str);
+            const c = parseInput(c_str);
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                document.getElementById('resultado').innerHTML = "<p style='color: red;'>Erro: Por favor, insira valores numéricos válidos para a, b e c.</p>";
+                return;
+            }
+            
+            if (a === 0) {
+                 document.getElementById('resultado').innerHTML = "<p style='color: red;'>Erro: O coeficiente 'a' não pode ser zero em uma equação de 2º grau.</p>";
+                return;
+            }
+
+            const delta = (b * b) - (4 * a * c);
+
+            if (delta < 0) {
+                 document.getElementById('resultado').innerHTML = `
+                    <p><strong>A Equação é:</strong> ${a}x² + ${b}x + ${c} = 0</p>
+                    <p style='color: orange;'><strong>Delta ($\Delta$) = ${delta.toFixed(2)}</strong></p>
+                    <p>Erro: Não existem raízes reais para esta equação (Delta negativo).</p>
+                `;
+                return;
+            }
+
+            const raizDelta = Math.sqrt(delta);
+
+            const x1 = (-b + raizDelta) / (2 * a);
+            
+            const x2 = (-b - raizDelta) / (2 * a);
+
+            const mensagem = `
+                <p><strong>A Equação é:</strong> ${a}x² + ${b}x + ${c} = 0</p>
+                <p><strong>Delta ($\Delta$) = ${delta.toFixed(2)}</strong></p>
+                
+                <h3 style="color: green;">As Raízes Reais São:</h3>
+                <p><strong>Raiz 1 (x1):</strong> 
+                    <span style="font-size: 1.2em;">${x1.toFixed(4)}</span>
+                </p>
+                <p><strong>Raiz 2 (x2):</strong> 
+                    <span style="font-size: 1.2em;">${x2.toFixed(4)}</span>
+                </p>
+            `;
+
+            document.getElementById('resultado').innerHTML = mensagem;
+        }
+    </script>
+
+</body>
+</html>

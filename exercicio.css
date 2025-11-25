@@ -1,0 +1,12 @@
+.meunome {
+
+    font-family: Verdana, sans-serif;
+    font-size: 35pt;
+    background-color: black;
+    color: white;
+    width: 500px; 
+    border-radius: 130px;
+    text-align: center;
+    margin: 50px auto;
+    padding: 20px;
+}

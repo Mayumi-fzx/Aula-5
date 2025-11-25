@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de Média Aritmética</title>
+</head>
+<body>
+
+    <p>Clique no botão para digitar os 4 números e calcular a média:</p>
+    <button onclick="calcularMedia()">Calcular Média</button>
+    
+    <hr>
+    
+    <div id="resultado">
+        </div>
+
+    <script>
+        function calcularMedia() {
+            let soma = 0;
+            const quantidadeNumeros = 4;
+            let numerosDigitados = [];
+            
+            for (let i = 1; i <= quantidadeNumeros; i++) {
+
+                const entradaStr = prompt(`Informe o ${i}º número (de ${quantidadeNumeros}):`);
+                
+                if (entradaStr === null) {
+                    document.getElementById('resultado').innerHTML = "<p>Cálculo cancelado. Por favor, reinicie e digite 4 números.</p>";
+                    return; 
+                }
+
+                const numero = parseFloat(entradaStr.replace(',', '.').trim());
+
+                if (isNaN(numero)) {
+                    document.getElementById('resultado').innerHTML = `<p>Valor inválido na entrada ${i}. Por favor, digite apenas números.</p>`;
+                    return;
+                }
+                
+                soma += numero;
+                numerosDigitados.push(numero);
+            }
+
+            const media = soma / quantidadeNumeros;
+
+            const mensagem = `
+                <p>Os números digitados foram: <strong>${numerosDigitados.join(', ')}</strong></p>
+                <p>A soma dos números é: <strong>${soma.toFixed(2)}</strong></p>
+                <p>A <strong>MÉDIA ARITMÉTICA</strong> é: 
+                    <span style="font-size: 1.5em; color: darkblue;">${media.toFixed(2)}</span>
+                </p>
+            `;
+
+            document.getElementById('resultado').innerHTML = mensagem;
+        }
+    </script>
+
+</body>
+</html>
